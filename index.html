@@ -407,11 +407,11 @@
 
     <div class="filter-bar">
       <div class="row" role="group" aria-label="Filter issues by severity">
-        <button class="chip" type="button" data-filter="all" aria-pressed="true">All · 22 open + 20 resolved</button>
-        <button class="chip" type="button" data-filter="bad" aria-pressed="false">Confusing for customers · 7</button>
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All · 21 open + 21 resolved</button>
+        <button class="chip" type="button" data-filter="bad" aria-pressed="false">Confusing for customers · 6</button>
         <button class="chip" type="button" data-filter="warn" aria-pressed="false">Minor · 15</button>
         <button class="chip" type="button" data-filter="gap" aria-pressed="false">Coverage gaps · 0</button>
-        <button class="chip" type="button" data-filter="resolved" aria-pressed="false">Resolved · 20</button>
+        <button class="chip" type="button" data-filter="resolved" aria-pressed="false">Resolved · 21</button>
         <span class="filter-note" id="filter-note"></span>
         <span class="ra-controls">
           <button type="button" class="ra-btn" id="ra-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></svg><span id="ra-label">Read aloud</span></button>
@@ -422,7 +422,7 @@
     </div>
 
     <div class="sev-group" data-group="bad">
-    <h3 class="group">Confusing for customers <span class="count" id="count-bad">7 open</span></h3>
+    <h3 class="group">Confusing for customers <span class="count" id="count-bad">6 open</span></h3>
 
     <details class="issue resolved" data-sev="bad" data-resolved="true" data-issue="1">
       <summary><button type="button" class="check" data-check aria-pressed="true" aria-label="Mark issue 1 as open"><span class="box" aria-hidden="true"></span></button><span class="issue-num">1.</span><span class="issue-title">Santa's Little Wheel Potters end time reads "11:30 PM" on the website</span><span class="sev done">Resolved Nov 8, 2026</span><span class="chev" aria-hidden="true"></span></summary>
@@ -1559,7 +1559,7 @@
           <li>Dec 3: the First Friday Facebook event STILL says "Please register at least 7 days in advance" (second look) — the event is tomorrow, Fri Dec 4, and tickets are still on sale on the website. The event now has 24 going · 22 interested (was 8 responded). The 11" $98 SOLD OUT line is still there — now part of Issue 46 — <a href="https://www.facebook.com/events/1117503241109883/">First Friday event</a>.</li>
       </ul>
     </details>
-    <details class="issue" data-sev="bad" open data-issue="46">
+    <details class="issue resolved" data-sev="bad" data-resolved="true" data-issue="46">
       <summary>
         <span class="sev bad">Confusing</span>
         <span class="issue-title">First Friday Facebook event lists different tree sizes/prices than the website</span>
@@ -1570,6 +1570,7 @@
       <p class="checks">Checks</p>
       <ul>
         <li>Dec 3: the Facebook event (<a href="https://www.facebook.com/events/1117503241109883/">event</a>) details list 11" $98 SOLD OUT, 13" $118, 16" $178, 19" $218, 23" $268 (verified by live browser Dec 3). The website page (<a href="https://www.firedartsstudio.com/event-details/first-friday-vintage-tree-painting-2026-12-04-17-30">First Friday Vintage Tree Painting</a>) lists 9" $85, 14" $145, 17" $195, 50% deposit due at sign-up (verified by text fetch Dec 3). Observed once, needs a second look to confirm.</li>
+          <li>Dec 3 (11:57 AM): RESOLVED — live re-check (browser, signed in as Kyle) shows the Facebook event now lists 9" $85, 11" $98 SOLD OUT, 14" $145, 17" $195 — matching the website; the 13"/16"/19"/23" sizes are gone. The event page showed 1 Going / 8 Interested (9 responded).</li>
       </ul>
     </details>
     </div>
@@ -1699,21 +1700,21 @@
     </p>
 
 <div class="stat-row" role="group" aria-label="Issue counts">
-      <div class="stat"><div class="n" id="stat-open">22</div><div class="l">Open issues</div></div>
-      <div class="stat s-bad"><div class="n" id="stat-bad">7</div><div class="l">Confusing for customers</div></div>
+      <div class="stat"><div class="n" id="stat-open">21</div><div class="l">Open issues</div></div>
+      <div class="stat s-bad"><div class="n" id="stat-bad">6</div><div class="l">Confusing for customers</div></div>
       <div class="stat s-warn"><div class="n" id="stat-warn">15</div><div class="l">Minor</div></div>
       <div class="stat s-gap"><div class="n" id="stat-gap">0</div><div class="l">Coverage gaps</div></div>
-      <div class="stat s-ok"><div class="n" id="stat-resolved">20</div><div class="l">Resolved</div></div>
+      <div class="stat s-ok"><div class="n" id="stat-resolved">21</div><div class="l">Resolved</div></div>
     </div>
-<p class="summary-line"><strong><span id="sum-open">22</span> open</strong> · <strong><span id="sum-resolved">20</span> resolved</strong> · <span id="sum-bad">7</span> confusing for customers · <span id="sum-warn">15</span> minor · <span id="sum-gap">0</span> coverage gaps</p>
+<p class="summary-line"><strong><span id="sum-open">21</span> open</strong> · <strong><span id="sum-resolved">21</span> resolved</strong> · <span id="sum-bad">6</span> confusing for customers · <span id="sum-warn">15</span> minor · <span id="sum-gap">0</span> coverage gaps</p>
 
 <div class="priority">
       <h2>Top priority</h2>
-      <p><strong>ONE new issue today: Issue 46 (First Friday tree sizes/prices disagree).</strong> The Facebook First Friday event lists 11" $98 SOLD OUT, 13" $118, 16" $178, 19" $218, 23" $268 — while the website event page for the SAME event (Fri Dec 4, 5:30–8:00 PM) sells 9" $85, 14" $145, 17" $195. The two sources share no tree size. The counts stand at 46 total, 22 open (7 confusing for customers, 15 minor), 20 resolved, 4 closed as past events. <strong>Firestore sync:</strong> the auditResolutions collection is unchanged — five docs: issues 2, 3, 8, and 20 resolved=true by rochelleberry731@gmail.com, Nov 28 16:56–16:57 UTC, and issue 19 resolved=false by kylematthewberry@gmail.com, Nov 8 03:51 UTC. Sources: <a href="https://www.facebook.com/events/1117503241109883/">First Friday Facebook event</a> · <a href="https://www.firedartsstudio.com/event-details/first-friday-vintage-tree-painting-2026-12-04-17-30">First Friday website page</a></p>
+      <p><strong>ONE new issue today: Issue 46 (First Friday tree sizes/prices disagree).</strong> The Facebook First Friday event lists 11" $98 SOLD OUT, 13" $118, 16" $178, 19" $218, 23" $268 — while the website event page for the SAME event (Fri Dec 4, 5:30–8:00 PM) sells 9" $85, 14" $145, 17" $195. The two sources share no tree size. The counts stand at 46 total, 21 open (6 confusing for customers, 15 minor), 21 resolved, 4 closed as past events. <strong>Firestore sync:</strong> the auditResolutions collection is unchanged — five docs: issues 2, 3, 8, and 20 resolved=true by rochelleberry731@gmail.com, Nov 28 16:56–16:57 UTC, and issue 19 resolved=false by kylematthewberry@gmail.com, Nov 8 03:51 UTC. Sources: <a href="https://www.facebook.com/events/1117503241109883/">First Friday Facebook event</a> · <a href="https://www.firedartsstudio.com/event-details/first-friday-vintage-tree-painting-2026-12-04-17-30">First Friday website page</a></p>
       <p><strong>CHANGED: Issue 30 (card badge) + Issue 33 (BEFORE/AFTER) + Issue 42 (hyphenated slugs).</strong> The white circular studio-logo badge is cut off on SIX cards now (was four): Snowman, Christmas on Tap, Two Weeks From Anywhere (cut again — was fully visible Dec 2), Santa Mosaic, Santa Belt, Poinsettia. On the Before-and-After plate card, "BEFORE" is fully visible but "AFTER" is NOT visible at all — the bottom-right is covered by the teal vase graphic (Dec 2 both were fully visible); the clipping keeps moving across renders, so this is render variation, not a fix. The hyphenated slug /event-details/count-your-blessings now serves a THIRD different wrong event — Kid's Club Holiday Bows Vase — and a third hyphenated slug (/event-details/santa-mosaic-cookie-workshop) serves it too; the /event-details/kids-club-project-holiday-bows-vase slug now serves its own event. Sources: <a href="https://www.firedartsstudio.com/upcoming-workshops">Upcoming Workshops</a> · <a href="https://www.firedartsstudio.com/">home page</a> · <a href="https://www.firedartsstudio.com/event-details/count-your-blessings">count-your-blessings slug</a></p>
       <p><strong>Issue 41 (Facebook "Open now"):</strong> TODAY IS THURSDAY — the studio opens at 11 AM, and the Facebook Page sidebar says "Opening soon" at ~10:47 AM — CORRECT. The Thanksgiving-Day error does not recur. The issue stays open until a closed-holiday check (Christmas Day, Dec 25) confirms the holiday-hours handling. Source: <a href="https://www.facebook.com/FiredArtsStudio">Facebook</a></p>
       <p><strong>Good news:</strong> three new Facebook posts (a Christmas on Tap reel, a First Friday post, a Snowman event), two new Threads posts, one new TikTok video (Christmas on Tap), and one new Instagram post (First Friday) all match the website. The home calendar's today-marker is correct on Thu Dec 3 (Issue 27 stays resolved). The Instagram Cappuccino reel caption was re-verified as fixed ("we're here for it!"). The Kokomo Post ZIP (Issue 39) is confirmed wrong on a tenth look (fresh crawl today). The Party Packages toggle lag reproduced in 2 of 3 trials (Issue 28). The selected toggle is STILL white text on tan — the Nov 26 fix remains reverted, fifth day running (Issue 21). Issue 43 got its fifth look: the K-Pop &amp; Countdown page STILL lists no price anywhere. Issue 45 got its second look: the First Friday Facebook event STILL says "register at least 7 days in advance" — and it now has 24 going · 22 interested. Sources: <a href="https://www.facebook.com/FiredArtsStudio">Facebook</a> · <a href="https://www.instagram.com/firedartsstudio/">Instagram</a> · <a href="https://www.firedartsstudio.com/">home page</a></p>
-      <p><strong>Resolved since yesterday:</strong> none. <strong>Re-opened since yesterday:</strong> none. <strong>New this run:</strong> Issue 46. Per the past-event rule, past events were not re-verified today and no daily "X days ago" notes were added for resolved past-event issues (1, 2, 3, 8, 19, 20, 31, 35, 36) or the closed past-event issues (12, 34, 37, 38). Mobile viewport was not checked — this browser offers no phone-viewport emulation. Issues 1, 2, 3, 4, 5, 7, 8, 15, 16, 17, 19, 20, 23, 25, 26, 27, 29, 31, 35, and 36 stay resolved (crossed out on the list). Issues 12, 34, 37, and 38 are closed as past events (crossed out on the list, not counted as open).</p>
+      <p><strong>Resolved since yesterday:</strong> Issue 46 (Facebook event corrected to match the website — 9"/14"/17" $85/$145/$195 plus 11" $98 sold out; the 13"/16"/19"/23" sizes are gone). <strong>Re-opened since yesterday:</strong> none. <strong>New this run:</strong> Issue 46. Per the past-event rule, past events were not re-verified today and no daily "X days ago" notes were added for resolved past-event issues (1, 2, 3, 8, 19, 20, 31, 35, 36) or the closed past-event issues (12, 34, 37, 38). Mobile viewport was not checked — this browser offers no phone-viewport emulation. Issues 1, 2, 3, 4, 5, 7, 8, 15, 16, 17, 19, 20, 23, 25, 26, 27, 29, 31, 35, and 36 stay resolved (crossed out on the list). Issues 12, 34, 37, and 38 are closed as past events (crossed out on the list, not counted as open).</p>
     </div>
   </section>
 
