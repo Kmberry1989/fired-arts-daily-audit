@@ -2189,6 +2189,7 @@ function hideSplash(){
 let currentFilter = 'all';
 let noteActive = false;
 let auth = null, db = null, currentUser = null;
+const pendingIssues = new Set();
 let fbReady = false;   // true once the initial Firestore read has settled
 
 function setStatus(msg, isErr){
@@ -2205,7 +2206,7 @@ function applyCard(el){
   if (btn) {
     btn.setAttribute('aria-pressed', checked ? 'true' : 'false');
     btn.setAttribute('aria-label', checked ? ('Mark issue ' + num + ' as open') : ('Mark issue ' + num + ' as resolved'));
-    btn.disabled = !fbReady;
+    btn.disabled = !fbReady || pendingIssues.has(num);
   }
 }
 
@@ -2314,6 +2315,10 @@ issues.forEach(function(el){
     ev.stopPropagation();
     if (!db) { setStatus('Write-back is not set up yet on this page — the Firebase config still needs to be added.', true); return; }
     var num = el.getAttribute('data-issue');
+    if (pendingIssues.has(num)) return;
+    var previous = isChecked(el);
+    pendingIssues.add(num);
+    applyCard(el);
     try {
       var user = await ensureSignedIn();
       if (!ALLOWED_EMAILS.includes(user.email || '')) {
@@ -2330,14 +2335,20 @@ issues.forEach(function(el){
         resolvedAt: serverTimestamp(),
         resolvedBy: user.email
       }, { merge: true });
+      window.__fsState = window.__fsState || {};
+      window.__fsState[num] = next;
       setStatus(next ? ('Issue ' + num + ' recorded as resolved by ' + user.email + '.') : ('Issue ' + num + ' recorded as open again.'));
     } catch (e) {
       // Revert the optimistic toggle; the write did not land.
-      renderState(window.__fsState || null);
+      el.classList.toggle('resolved', previous);
+      refresh();
       if (e && e.code === 'auth/popup-closed-by-user') { setStatus('Sign-in was closed — nothing was recorded.'); }
       else if (e && e.code === 'permission-denied') { setStatus('Write was refused by Firestore (rules / authorized domain may not be live yet) — nothing was recorded.', true); }
       else if (e && e.code === 'auth/unauthorized-domain') { setStatus('This site is not an authorized domain for Google sign-in yet — nothing was recorded.', true); }
       else { setStatus('Could not record that change (' + (e && e.code ? e.code : 'unknown error') + ') — nothing was recorded.', true); }
+    } finally {
+      pendingIssues.delete(num);
+      applyCard(el);
     }
   });
 });
